@@ -55,7 +55,7 @@ namespace details
         auto data_type() const { return m_data_type; }
         auto cublas() const { return m_handles.cublas(); }
         auto cusparse() const { return m_handles.cusparse(); }
-        auto cusolver_sp() const { return m_handles.cusolver_sp(); }
+        // auto cusolver_sp() const { return m_handles.cusolver_sp(); }
         auto cusolver_dn() const { return m_handles.cusolver_dn(); }
 
         template <typename T>

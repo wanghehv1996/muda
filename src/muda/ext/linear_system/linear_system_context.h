@@ -2,7 +2,7 @@
 #include <cublas_v2.h>
 #include <cusparse_v2.h>
 #include <cusolverDn.h>
-#include <cusolverSp.h>
+// #include <cusolverSp.h>
 #include <list>
 #include <muda/buffer/device_buffer.h>
 #include <muda/literal/unit.h>
@@ -59,7 +59,7 @@ class LinearSystemContext
     auto cublas() const { return m_handles.cublas(); }
     auto cusparse() const { return m_handles.cusparse(); }
     auto cusolver_dn() const { return m_handles.cusolver_dn(); }
-    auto cusolver_sp() const { return m_handles.cusolver_sp(); }
+    // auto cusolver_sp() const { return m_handles.cusolver_sp(); }
 
   public:
     LinearSystemContext(const LinearSystemContextCreateInfo& info = {});
@@ -263,8 +263,8 @@ class LinearSystemContext
     void solve(DenseMatrixView<T> A_to_fact, DenseVectorView<T> b_to_x);
     // solve Ax = b
     // A is the CSR Matrix
-    template <typename T>
-    void solve(DenseVectorView<T> x, CCSRMatrixView<T> A, CDenseVectorView<T> b);
+    // template <typename T>
+    // void solve(DenseVectorView<T> x, CCSRMatrixView<T> A, CDenseVectorView<T> b);
 
   private:
     template <typename T>

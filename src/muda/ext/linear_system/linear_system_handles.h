@@ -2,7 +2,7 @@
 #include <cublas_v2.h>
 #include <cusparse_v2.h>
 #include <cusolverDn.h>
-#include <cusolverSp.h>
+// #include <cusolverSp.h>
 #include <muda/muda_def.h>
 #include <muda/check/check_cusparse.h>
 #include <muda/check/check_cublas.h>
@@ -19,7 +19,7 @@ class LinearSystemHandles
     cublasHandle_t     m_cublas              = nullptr;
     cusparseHandle_t   m_cusparse            = nullptr;
     cusolverDnHandle_t m_cusolver_dn         = nullptr;
-    cusolverSpHandle_t m_cusolver_sp         = nullptr;
+    // cusolverSpHandle_t m_cusolver_sp         = nullptr;
     bool               m_pointer_mode_device = false;
     float              m_reserve_ratio         = 1.5f;
 
@@ -33,8 +33,8 @@ class LinearSystemHandles
         checkCudaErrors(cusparseSetStream(m_cusparse, m_stream));
         checkCudaErrors(cublasSetStream(m_cublas, m_stream));
         checkCudaErrors(cusolverDnSetStream(m_cusolver_dn, m_stream));
-        checkCudaErrors(cusolverSpCreate(&m_cusolver_sp));
-        checkCudaErrors(cusolverSpSetStream(m_cusolver_sp, m_stream));
+        // checkCudaErrors(cusolverSpCreate(&m_cusolver_sp));
+        // checkCudaErrors(cusolverSpSetStream(m_cusolver_sp, m_stream));
         set_pointer_mode_host();
     }
     ~LinearSystemHandles()
@@ -45,8 +45,8 @@ class LinearSystemHandles
             checkCudaErrors(cublasDestroy(m_cublas));
         if(m_cusolver_dn)
             checkCudaErrors(cusolverDnDestroy(m_cusolver_dn));
-        if(m_cusolver_sp)
-            checkCudaErrors(cusolverSpDestroy(m_cusolver_sp));
+        // if(m_cusolver_sp)
+        //     checkCudaErrors(cusolverSpDestroy(m_cusolver_sp));
     }
 
     void stream(cudaStream_t s)
@@ -55,7 +55,7 @@ class LinearSystemHandles
         checkCudaErrors(cusparseSetStream(m_cusparse, m_stream));
         checkCudaErrors(cublasSetStream(m_cublas, m_stream));
         checkCudaErrors(cusolverDnSetStream(m_cusolver_dn, m_stream));
-        checkCudaErrors(cusolverSpSetStream(m_cusolver_sp, m_stream));
+        // checkCudaErrors(cusolverSpSetStream(m_cusolver_sp, m_stream));
     }
 
     MUDA_INLINE void set_pointer_mode_device()
@@ -80,7 +80,7 @@ class LinearSystemHandles
     cublasHandle_t     cublas() const { return m_cublas; }
     cusparseHandle_t   cusparse() const { return m_cusparse; }
     cusolverDnHandle_t cusolver_dn() const { return m_cusolver_dn; }
-    cusolverSpHandle_t cusolver_sp() const { return m_cusolver_sp; }
+    // cusolverSpHandle_t cusolver_sp() const { return m_cusolver_sp; }
     auto reserve_ratio() const { return m_reserve_ratio; }
 };
 }  // namespace muda
